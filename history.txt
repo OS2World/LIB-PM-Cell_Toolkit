@@ -12,12 +12,13 @@
 * - fixed
 - - dropped
 
-Open Watcom rebuild (2026)
+v0.8 (26 Nov 2026) -- Open Watcom rebuild
     + Built as a 32-bit PM DLL (cell.dll) with an import library (cell.lib)
     + Restructured tree: Makefile.wat, compile_wat.cmd, h\, src\, dll\,
       lib\, sample\ and doc\
     * Samples link against the DLL instead of compiling cell.cpp
     * Public header is self-contained and declares extern "C" prototypes
+    + Version marked 0.8 (TK_VERSION) and BLDLEVEL signature added to all modules
 
 v0.7b
     + Support for swapping cells via SetSplitType()

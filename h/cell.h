@@ -5,6 +5,7 @@
 ** Copyright (C) Sergey I. Yevtushenko
 ** Log: Sun  08/02/98   Created
 **      Wed  25/10/2000 Updated to version 0.7b
+**      Thu  26/11/2026 Updated to version 0.8 (Open Watcom rebuild)
 */
 
 #ifndef __CELL_H
@@ -31,7 +32,7 @@ extern "C" {
 
 /* Constants */
 
-#define TK_VERSION      "0.7b"  /* Toolkit version */
+#define TK_VERSION      "0.8"   /* Toolkit version */
 #define CELL_WINDOW     0x0000   /* Cell is window */
 #define CELL_VSPLIT     0x0001   /* Cell is vertically splitted view */
 #define CELL_HSPLIT     0x0002   /* Cell is horizontally splitted view */

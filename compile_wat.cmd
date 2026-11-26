@@ -10,7 +10,7 @@ set INCLUDE=%WATCOM%\h;%WATCOM%\h\os2;%INCLUDE%
 set LIB=%WATCOM%\lib386;%WATCOM%\lib386\os2;%LIB%
 
 echo.
-echo === Cell Toolkit 0.7b -- Open Watcom 32-bit OS/2 build ===
+echo === Cell Toolkit 0.8 -- Open Watcom 32-bit OS/2 build ===
 echo.
 
 wmake -f Makefile.wat clean < NUL

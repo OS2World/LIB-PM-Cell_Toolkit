@@ -1,6 +1,6 @@
                         Cell Toolkit
 
-                        Version 0.7B
+                        Version 0.8
 
                 Copyright (C) Sergey I. Yevtushenko, 1998-2000
 
@@ -18,6 +18,7 @@ You can meet this technique in many popular applications, such as
 PMMail, Netscape Navigator, ProNews and many more.
 
 More detailed information is in doc/ subdirectory of the package.
+The 0.8 build is an Open Watcom DLL rebuild by OS2World; see README.md.
 Note that documents present there are different (i.e. english
 document is not a translation of russian one and vice versa).
 

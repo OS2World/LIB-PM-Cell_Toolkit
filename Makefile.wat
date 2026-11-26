@@ -41,35 +41,8 @@ all: $(DLL)\cell.dll sample\entry.exe sample\multibar.exe sample\nbsample.exe sa
 $(OBJ)\cell.obj: src\cell.cpp h\cell.h
     $(CC) $(CFLAGS_DLL) -fo=$@ src\cell.cpp
 
-$(DLL)\cell.dll: $(OBJ)\cell.obj
-    wlink &
-        system os2v2 dll initinstance terminstance &
-        name $(DLL)\cell.dll &
-        file $(OBJ)\cell.obj &
-        export ToolkitInit_ &
-        export ToolkitInit=ToolkitInit_ &
-        export CreateCell_ &
-        export CreateCell=CreateCell_ &
-        export CellWindowFromID_ &
-        export CellWindowFromID=CellWindowFromID_ &
-        export CellParentWindowFromID_ &
-        export CellParentWindowFromID=CellParentWindowFromID_ &
-        export CreateToolbar_ &
-        export CreateToolbar=CreateToolbar_ &
-        export GenResIDStr_ &
-        export GenResIDStr=GenResIDStr_ &
-        export GetSplit_ &
-        export GetSplit=GetSplit_ &
-        export SetSplit_ &
-        export SetSplit=SetSplit_ &
-        export GetSplitType_ &
-        export GetSplitType=GetSplitType_ &
-        export SetSplitType_ &
-        export SetSplitType=SetSplitType_ &
-        export ShowCell_ &
-        export ShowCell=ShowCell_ &
-        option implib=$(LIB)\cell.lib &
-        option map=$(DLL)\cell.map
+$(DLL)\cell.dll: $(OBJ)\cell.obj dll\cell.lnk
+    wlink @dll\cell.lnk
     copy $(DLL)\cell.dll sample\cell.dll > NUL
 
 # -----------------------------------------------------------------------
@@ -90,6 +63,7 @@ sample\entry.exe: $(OBJ)\entry.obj $(OBJ)\entry.res $(DLL)\cell.dll
         option stack=65536 &
         option heap=8192 &
         library $(LIB)\cell.lib &
+        option description '@$#OS2World:0.800$#@Cell Toolkit split view sample' &
         option map=sample\entry.map
     $(RC) -q -bt=os2 $(OBJ)\entry.res sample\entry.exe
 
@@ -111,6 +85,7 @@ sample\multibar.exe: $(OBJ)\multibar.obj $(OBJ)\multibar.res $(DLL)\cell.dll
         option stack=65536 &
         option heap=8192 &
         library $(LIB)\cell.lib &
+        option description '@$#OS2World:0.800$#@Cell Toolkit toolbar sample' &
         option map=sample\multibar.map
     $(RC) -q -bt=os2 $(OBJ)\multibar.res sample\multibar.exe
 
@@ -132,6 +107,7 @@ sample\nbsample.exe: $(OBJ)\nbsample.obj $(OBJ)\nbsample.res $(DLL)\cell.dll
         option stack=65536 &
         option heap=8192 &
         library $(LIB)\cell.lib &
+        option description '@$#OS2World:0.800$#@Cell Toolkit notebook sample' &
         option map=sample\nbsample.map
     $(RC) -q -bt=os2 $(OBJ)\nbsample.res sample\nbsample.exe
 
@@ -153,6 +129,7 @@ sample\simple.exe: $(OBJ)\simple.obj $(OBJ)\simple.res $(DLL)\cell.dll
         option stack=65536 &
         option heap=8192 &
         library $(LIB)\cell.lib &
+        option description '@$#OS2World:0.800$#@Cell Toolkit list/MLE sample' &
         option map=sample\simple.map
     $(RC) -q -bt=os2 $(OBJ)\simple.res sample\simple.exe
 
@@ -174,6 +151,7 @@ sample\status.exe: $(OBJ)\status.obj $(OBJ)\status.res $(DLL)\cell.dll
         option stack=65536 &
         option heap=8192 &
         library $(LIB)\cell.lib &
+        option description '@$#OS2World:0.800$#@Cell Toolkit status sample' &
         option map=sample\status.map
     $(RC) -q -bt=os2 $(OBJ)\status.res sample\status.exe
 

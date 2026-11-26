@@ -1,7 +1,7 @@
 Cell Toolkit -- Open Watcom rebuild notes
 =========================================
 
-Version 0.7b, rebuilt for OS/2 Warp 4.52 / ArcaOS with Open Watcom 2.x.
+Version 0.8, rebuilt for OS/2 Warp 4.52 / ArcaOS with Open Watcom 2.x.
 
 What changed
 ------------
@@ -33,6 +33,11 @@ Run compile_wat.cmd from the project root, or:
     set LIB=%WATCOM%\lib386;%WATCOM%\lib386\os2;%LIB%
     wmake -f Makefile.wat
 
+The DLL is linked from dll\cell.lnk: twenty-two EXPORT directives plus the
+BLDLEVEL description exceed the OS/2 command-line limit when passed inline,
+so WLINK reads them from that file.  In the Makefile, the sample descriptions
+write a literal `#` as `$#`, since wmake otherwise treats `#` as a comment.
+
 The only source edit needed for Open Watcom was an explicit `int` on the
 unused `iTimerStarted` static in sample\entry.cpp (IBM C++ allowed the
 implicit-int form).  A few "no reference to symbol" warnings for unused
@@ -60,6 +65,12 @@ GetSplit()/SetSplit() work in percent, GetSplitType()/SetSplitType() work
 with the CELL_* type flags, and ShowCell() hides or restores a cell.  For
 subclassed client windows, WindowCellCtlData holds the previous window
 procedure at QWL_USER; chain to pOldProc for messages you do not handle.
+
+All modules are linked with a BLDLEVEL description string:
+`@#OS2World:0.800#@Cell Toolkit 0.8 (Open Watcom 2)` for the DLL and
+`@#OS2World:0.800#@<sample description>` for each sample.  Display it with
+`bldlevel dll\cell.dll`.  The 0.800 form follows the BLDLEVEL convention
+of a three-digit minor version.
 
 See doc\article.eng for a fuller discussion and sample\simple.cpp for a
 complete program.

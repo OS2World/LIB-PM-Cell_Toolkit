@@ -1,0 +1,28 @@
+system os2v2 dll initinstance terminstance
+name dll\cell.dll
+file obj\cell.obj
+export ToolkitInit_
+export ToolkitInit=ToolkitInit_
+export CreateCell_
+export CreateCell=CreateCell_
+export CellWindowFromID_
+export CellWindowFromID=CellWindowFromID_
+export CellParentWindowFromID_
+export CellParentWindowFromID=CellParentWindowFromID_
+export CreateToolbar_
+export CreateToolbar=CreateToolbar_
+export GenResIDStr_
+export GenResIDStr=GenResIDStr_
+export GetSplit_
+export GetSplit=GetSplit_
+export SetSplit_
+export SetSplit=SetSplit_
+export GetSplitType_
+export GetSplitType=GetSplitType_
+export SetSplitType_
+export SetSplitType=SetSplitType_
+export ShowCell_
+export ShowCell=ShowCell_
+option implib=lib\cell.lib
+option description '@#OS2World:0.800#@Cell Toolkit 0.8 (Open Watcom 2)'
+option map=dll\cell.map

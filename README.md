@@ -1,6 +1,6 @@
 # LIB-PM-Cell_Toolkit
 
-Cell Toolkit 0.7b is a small 32-bit OS/2 Presentation Manager library that
+Cell Toolkit 0.8 is a small 32-bit OS/2 Presentation Manager library that
 simplifies two common parts of a UI: **split views** and **toolbars**.
 
 A split view divides a window into cells with a movable splitbar; cells can
@@ -24,6 +24,7 @@ own applications.  The original API names and BSD-style licence are kept.
 | `Makefile.wat` | Open Watcom build file (run from the project root) |
 | `compile_wat.cmd` | Sets up Watcom, runs `wmake`, writes `compile.log` |
 | `dll\cell.dll` | Rebuilt 32-bit PM library DLL |
+| `dll\cell.lnk` | WLINK directive file for the DLL (keeps the link command short) |
 | `lib\cell.lib` | Import library for applications |
 | `h\cell.h` | Public API header |
 | `src\cell.cpp` | Library source |
@@ -106,6 +107,13 @@ The DLL exports both the plain API names and the Watcom-decorated
 * `doc\article.eng` / `doc\article.rus` -- original EDM/2 articles
   (different texts, not translations)
 * `doc\cell.txt` -- notes on this Open Watcom rebuild and the DLL API
+
+## Build level
+
+All binaries carry a BLDLEVEL signature of the form
+`@#OS2World:0.800#@...`; check it with:
+
+    bldlevel dll\cell.dll
 
 ## Licence and credits
 
