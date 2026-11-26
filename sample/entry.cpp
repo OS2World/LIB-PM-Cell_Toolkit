@@ -141,7 +141,7 @@ MRESULT EXPENTRY LEProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 MRESULT EXPENTRY MainClientProc(HWND hwnd, ULONG msg, MPARAM mp1, MPARAM mp2)
 {
     WindowCellCtlData *pWCtlData = 0;
-    static iTimerStarted = 0;
+    static int iTimerStarted = 0;
 /*
     if(!iTimerStarted)
     {

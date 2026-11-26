@@ -10,13 +10,32 @@
 #ifndef __CELL_H
 #define __CELL_H
 
+/*
+** The toolkit is a 32-bit PM library.  Defining INCL_WIN/INCL_GPI here
+** keeps the header usable from sources that have not selected the PM
+** APIs themselves; <os2.h> is guarded, so including it twice is safe.
+*/
+
+#ifndef INCL_WIN
+#define INCL_WIN
+#endif
+#ifndef INCL_GPI
+#define INCL_GPI
+#endif
+
+#include <os2.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Constants */
 
 #define TK_VERSION      "0.7b"  /* Toolkit version */
 #define CELL_WINDOW     0x0000   /* Cell is window */
 #define CELL_VSPLIT     0x0001   /* Cell is vertically splitted view */
 #define CELL_HSPLIT     0x0002   /* Cell is horizontally splitted view */
-#define CELL_SPLITBAR   0x0004   /* Call has a splitbar */
+#define CELL_SPLITBAR   0x0004   /* Cell has a splitbar */
 #define CELL_FIXED      0x0008   /* Views can't be sized */
 #define CELL_SIZE1      0x0010   /* */
 #define CELL_SIZE2      0x0020
@@ -50,7 +69,7 @@
 
 /* Limits */
 
-#define SPLITBAR_WIDTH       2      /* wodth of split bar between cells */
+#define SPLITBAR_WIDTH       2      /* width of split bar between cells */
 #define HAND_SIZE            8      /* toolbar drag 'hand' */
 #define TB_SEP_SIZE          7      /* width of toolbar separator item */
 #define TB_BUBBLE_SIZE      32      /* bubble help item size */
@@ -107,6 +126,10 @@ LONG SetSplit(HWND, LONG lID, LONG lProp);
 void SetSplitType(HWND, LONG lID, LONG lType);
 LONG GetSplitType(HWND, LONG lID);
 void ShowCell(HWND hwnd, LONG lID, BOOL bAction);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif  /* __CELL_H */
 

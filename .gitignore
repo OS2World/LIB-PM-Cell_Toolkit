@@ -1,0 +1,10 @@
+# Cell Toolkit build output that is not part of the source tree.
+
+# Intermediate object files (wmake output directory).
+obj/
+
+# Compiler / linker listings, error files and logs.
+*.lst
+*.err
+*.log
+compile.log

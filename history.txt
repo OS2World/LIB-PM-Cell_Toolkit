@@ -12,6 +12,13 @@
 * - fixed
 - - dropped
 
+Open Watcom rebuild (2026)
+    + Built as a 32-bit PM DLL (cell.dll) with an import library (cell.lib)
+    + Restructured tree: Makefile.wat, compile_wat.cmd, h\, src\, dll\,
+      lib\, sample\ and doc\
+    * Samples link against the DLL instead of compiling cell.cpp
+    * Public header is self-contained and declares extern "C" prototypes
+
 v0.7b
     + Support for swapping cells via SetSplitType()
     + Support for "rotating" splitbar via RMB click on splitbar

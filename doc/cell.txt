@@ -1,0 +1,65 @@
+Cell Toolkit -- Open Watcom rebuild notes
+=========================================
+
+Version 0.7b, rebuilt for OS/2 Warp 4.52 / ArcaOS with Open Watcom 2.x.
+
+What changed
+------------
+
+The original package compiled libcell\cell.cpp into every sample with the
+IBM VisualAge C++ compiler (icc).  The library is now built once as a
+32-bit PM DLL:
+
+    dll\cell.dll     library, linked as an OS/2 V2 DLL
+    lib\cell.lib     import library produced by WLINK OPTION IMPLIB
+    h\cell.h         public header (C and C++)
+    src\cell.cpp     unchanged library source
+    sample\          5 samples, sharing multibar.h and the toolbar bitmaps
+
+No algorithm in cell.cpp was changed.  h\cell.h now includes <os2.h> and
+wraps its prototypes in extern "C".  Because the Open Watcom C++ compiler
+decorates C-linkage symbols with a trailing underscore, the DLL exports
+each API under both names (ToolkitInit and ToolkitInit_, etc.); this lets
+the same import library serve C and C++ callers.
+
+Building
+--------
+
+Run compile_wat.cmd from the project root, or:
+
+    set WATCOM=C:\WATCOM
+    set PATH=%WATCOM%\binp;%WATCOM%\bin;%WATCOM%\bat;%PATH%
+    set INCLUDE=%WATCOM%\h;%WATCOM%\h\os2;%INCLUDE%
+    set LIB=%WATCOM%\lib386;%WATCOM%\lib386\os2;%LIB%
+    wmake -f Makefile.wat
+
+The only source edit needed for Open Watcom was an explicit `int` on the
+unused `iTimerStarted` static in sample\entry.cpp (IBM C++ allowed the
+implicit-int form).  A few "no reference to symbol" warnings for unused
+locals are left as-is; they are harmless.
+
+Running the samples
+-------------------
+
+The Makefile copies dll\cell.dll to sample\cell.dll, so each sample can be
+started directly from the sample directory.  When deploying your own
+application, put cell.dll next to the executable or add its directory to
+LIBPATH before starting the process.
+
+API summary
+-----------
+
+Call ToolkitInit(hab) after WinInitialize() to register the toolkit window
+classes.  Fill one or more CellDef structures and call CreateCell() to get
+a frame window; nested cells are described by the pPanel1/pPanel2 members.
+CellWindowFromID() and CellParentWindowFromID() locate windows inside the
+cell tree.  CreateToolbar() attaches a toolbar described by a TbDef and a
+zero-terminated array of bitmap IDs (TB_SEPARATOR inserts a separator).
+
+GetSplit()/SetSplit() work in percent, GetSplitType()/SetSplitType() work
+with the CELL_* type flags, and ShowCell() hides or restores a cell.  For
+subclassed client windows, WindowCellCtlData holds the previous window
+procedure at QWL_USER; chain to pOldProc for messages you do not handle.
+
+See doc\article.eng for a fuller discussion and sample\simple.cpp for a
+complete program.

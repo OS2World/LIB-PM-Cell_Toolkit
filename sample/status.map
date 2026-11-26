@@ -1,0 +1,231 @@
+** EXPERIMENTAL (HLL) ** Open Watcom Linker Version 2.0.1
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/11/26 17:40:21
+Executable Image: sample\status.exe
+creating an OS/2 32-bit Presentation Manager executable
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          0002:00000000        00010390
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+BEGTEXT                CODE           AUTO           0001:00000000   00000007
+_TEXT                  CODE           AUTO           0001:00000010   00000907
+_NULL                  BEGDATA        DGROUP         0002:00000000   00000004
+_AFTERNULL             BEGDATA        DGROUP         0002:00000004   00000000
+CONST                  DATA           DGROUP         0002:00000004   00000060
+CONST2                 DATA           DGROUP         0002:00000064   00000000
+_DATA                  DATA           DGROUP         0002:00000070   000001d0
+XIB                    DATA           DGROUP         0002:00000240   00000000
+XI                     DATA           DGROUP         0002:00000240   0000000c
+XIE                    DATA           DGROUP         0002:0000024c   00000000
+YIB                    DATA           DGROUP         0002:0000024c   00000000
+YI                     DATA           DGROUP         0002:0000024c   00000000
+YIE                    DATA           DGROUP         0002:0000024c   00000000
+TIB                    DATA           DGROUP         0002:0000024c   00000000
+TI                     DATA           DGROUP         0002:0000024c   00000000
+TIE                    DATA           DGROUP         0002:0000024c   00000000
+DATA                   DATA           DGROUP         0002:0000024c   00000000
+_BSS                   BSS            DGROUP         0002:0000024c   0000013c
+STACK                  STACK          DGROUP         0002:00000390   00010000
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: obj\status.obj(D:\Projects\Lib\LIB-PM-Cell_Toolkit\sample\status.cpp)
+0001:00000010* long unsigned near OKMsgBox( char near * )
+0001:00000035+ void near * near MainClientProc( long unsigned, long unsigned, void near *, void near * )
+0001:000000ab+ void near * near StatusLineProc( long unsigned, long unsigned, void near *, void near * )
+0001:000001e0  main_
+0002:00000078+ stCellDef near cdLeftPane
+0002:000000a0+ stCellDef near cdRightPane
+0002:000000c8+ stCellDef near rPanel
+0002:000000f0+ stCellDef near Panel1
+0002:00000118+ stCellDef near mainClient
+0002:00000140+ long unsigned near mainItems[]
+0002:00000188+ __q5845TbDef near mainTb
+Module: C:\WATCOM/lib386/os2\clib3r.lib(stk)
+0001:000003a9* __STK
+0001:00000399  __CHK
+0001:000003d8* __GRO
+0001:000003c8* __STKOVERFLOW_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(cstart)
+0001:000003f8  _cstart_
+Module: C:\WATCOM/lib386/os2\plib3r.lib(fsroot.cpp)
+0002:00000246  ___wcpp_4_data_init_fs_root_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(xmsgo32.c)
+0001:00000470+ __exit_with_msg_
+0001:000004c0  __fatal_runtime_error_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maino32.c)
+0002:000001a4+ ___FirstThreadData
+0002:000001a8  ___GetThreadPtr
+0002:000001ac* __AccessFileH
+0002:000001b0* __ReleaseFileH
+0002:000001b4* __AccessIOB
+0002:000001b8* __ReleaseIOB
+0002:000001bc* __AccessNHeap
+0002:000001c0* __AccessFHeap
+0002:000001c4* __ReleaseNHeap
+0002:000001c8* __ReleaseFHeap
+0001:000004e6  __threadstack_
+0001:000004ed* __threadid_
+0001:000004f4  __OS2MainInit_
+0001:00000563+ __OS2Init_
+0001:000005a1* __OS2Fini_
+0001:000005a9* __shutdown_stack_checking_
+0001:000005be  __exit_
+0002:000001cc* __AccessTDList
+0002:000001d0* __ReleaseTDList
+0002:000001d4+ ___sig_init_rtn
+0002:000001d8* ___sig_fini_rtn
+0002:000001dc* __threadstksize
+0002:000001e0  ___process_fini
+0002:0000024c  ___Is_DLL
+0002:00000250+ ___saved_CS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(main2o32.c)
+0001:00000610  __OS2Main
+Module: C:\WATCOM/lib386/os2\clib3r.lib(segdefns)
+0001:00000003  ___begtext
+0002:00000000* __nullarea
+0002:00000240  __Start_XI
+0002:0000024c  __End_XI
+0002:0000024c  __Start_YI
+0002:0000024c  __End_YI
+Module: C:\WATCOM/lib386/os2\plib3r.lib(cppdata.cpp)
+0002:00000354  __wint_thread_data
+0002:00000378* __compiled_under_OS2
+Module: C:\WATCOM/lib386/os2\clib3r.lib(enterdb.c)
+0001:00000680  __EnterWVIDEO_
+0002:000001e4+ ___WD_Present
+Module: C:\WATCOM/lib386/os2\clib3r.lib(crwdata)
+0002:0000022a  __osmajor
+0002:0000022b  __osminor
+0002:000001f8* __LpDllName
+0002:000001fc* __LpwCmdLine
+0002:00000200* __LpwPgmName
+0002:00000204* __LpwDllName
+0002:000001f0  __LpCmdLine
+0002:000001f4  __LpPgmName
+0002:000001e8* __dynend
+0002:000001ec* __curbrk
+0002:00000208* __STACKLOW
+0002:0000020c* __STACKTOP
+0002:00000210  __ASTACKSIZ
+0002:00000214  __ASTACKPTR
+0002:00000218* __cbyte
+0002:0000021c* __cbyte2
+0002:00000220* __child
+0002:00000226  __Envptr
+0002:00000224* __no87
+0002:0000022c* ___FPE_handler
+Module: C:\WATCOM/lib386/os2\clib3r.lib(cinit.c)
+0001:000006b0  __CommonInit_
+0002:0000037c  ___hmodule
+Module: C:\WATCOM/lib386/os2\clib3r.lib(initrtns.c)
+0001:000006d0  __InitRtns
+0001:00000720  __FiniRtns
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthrdini.c)
+0001:00000780  __InitThreadData_
+0002:00000230  ___ThreadDataSize
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memset.c)
+0001:000007a0  memset_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(cmain386.c)
+0001:000007c0  __CMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dosseg)
+0000:00001234  __DOSseg__
+Module: C:\WATCOM/lib386/os2\clib3r.lib(amblksiz.c)
+0002:00000234  __amblksiz
+Module: C:\WATCOM/lib386/os2\clib3r.lib(__stos)
+0001:00000800  __STOSB
+0001:00000837* __STOSD
+Module: C:\WATCOM/lib386/os2\clib3r.lib(___argc.c)
+0002:00000380  ____Argc
+0002:00000384  ____Argv
+Module: C:\WATCOM/lib386/os2\clib3r.lib(exit.c)
+0001:000008b0+ __null_int23_exit_
+0001:000008b1  exit_
+0001:00000901* _exit_
+0002:00000238+ ___int23_exit
+0002:0000023c+ ___FPE_handler_exit
+
+
+                        +----------------------+
+                        |   Imported Symbols   |
+                        +----------------------+
+
+Symbol                              Module
+======                              ======
+
+WinMessageBox                       PMWIN
+WinQueryWindowULong                 PMWIN
+WinPostMsg                          PMWIN
+WinDefWindowProc                    PMWIN
+WinBeginPaint                       PMWIN
+WinQueryWindowRect                  PMWIN
+WinFillRect                         PMWIN
+GpiSetColor                         PMGPI
+GpiMove                             PMGPI
+GpiLine                             PMGPI
+WinDrawText                         PMWIN
+WinEndPaint                         PMWIN
+WinInitialize                       PMWIN
+WinCreateMsgQueue                   PMWIN
+WinTerminate                        PMWIN
+ToolkitInit_                        cell.dll
+WinRegisterClass                    PMWIN
+WinQueryWindowPos                   PMWIN
+CreateCell_                         cell.dll
+CellWindowFromID_                   cell.dll
+WinSetWindowPos                     PMWIN
+CreateToolbar_                      cell.dll
+WinSetPresParam                     PMWIN
+WinSendMsg                          PMWIN
+WinGetMsg                           PMWIN
+WinDispatchMsg                      PMWIN
+WinDestroyWindow                    PMWIN
+WinDestroyMsgQueue                  PMWIN
+DosWrite                            DOSCALLS
+DosQuerySysInfo                     DOSCALLS
+DosExit                             DOSCALLS
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+lib\cell.lib
+C:\WATCOM/lib386/os2\clib3r.lib
+C:\WATCOM/lib386/os2\plib3r.lib
+C:\WATCOM/lib386/os2\os2386.lib
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  00010000 (65536.)
+Memory size:  00010ca7 (68775.)
+Entry point address: 0001:000003f8
+Link time: 00:00.61

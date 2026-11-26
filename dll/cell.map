@@ -1,0 +1,370 @@
+** EXPERIMENTAL (HLL) ** Open Watcom Linker Version 2.0.1
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/11/26 17:40:19
+Executable Image: dll\cell.dll
+creating an OS/2 32-bit dynamic link library
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          0002:00000000        000009a0
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+BEGTEXT                CODE           AUTO           0001:00000000   00000007
+_TEXT                  CODE           AUTO           0001:00000010   00004353
+_NULL                  BEGDATA        DGROUP         0002:00000000   00000004
+_AFTERNULL             BEGDATA        DGROUP         0002:00000004   00000000
+CONST                  DATA           DGROUP         0002:00000004   00000004
+CONST2                 DATA           DGROUP         0002:00000008   00000000
+_DATA                  DATA           DGROUP         0002:00000010   00000134
+XIB                    DATA           DGROUP         0002:00000144   00000000
+XI                     DATA           DGROUP         0002:00000144   0000000c
+XIE                    DATA           DGROUP         0002:00000150   00000000
+YIB                    DATA           DGROUP         0002:00000150   00000000
+YI                     DATA           DGROUP         0002:00000150   00000006
+YIE                    DATA           DGROUP         0002:00000156   00000000
+TIB                    DATA           DGROUP         0002:00000156   00000000
+TI                     DATA           DGROUP         0002:00000156   00000000
+TIE                    DATA           DGROUP         0002:00000156   00000000
+DATA                   DATA           DGROUP         0002:00000156   00000000
+_BSS                   BSS            DGROUP         0002:00000158   00000844
+STACK                  STACK          DGROUP         0002:000009a0   00000000
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: obj\cell.obj(D:\Projects\Lib\LIB-PM-Cell_Toolkit\src\cell.cpp)
+0001:00000010  ShowCell_
+0001:000000cd  GetSplit_
+0001:000000f5  SetSplit_
+0001:0000015a  GetSplitType_
+0001:00000187  SetSplitType_
+0001:000001ed+ short unsigned near CountControls( __4mfmh4CellCtlData near * )
+0001:00000249+ void near * near CellProc( long unsigned, long unsigned, void near *, void near * )
+0001:000009d4+ void near * near CellClientProc( long unsigned, long unsigned, void near *, void near * )
+0001:00000cf4  CreateCell_
+0001:00000fa5+ long unsigned near CreateTb( __q5845TbDef near *, long unsigned, long unsigned )
+0001:00001330+ void near * near BtProc( long unsigned, long unsigned, void near *, void near * )
+0001:000015ba+ void near * near TbProc( long unsigned, long unsigned, void near *, void near * )
+0001:000017c7+ void near * near TbSeparatorProc( long unsigned, long unsigned, void near *, void near * )
+0001:0000183b+ void near RecalcTbDimensions( long unsigned, _POINTL near * )
+0001:0000192d+ long unsigned near TrackRectangle( long unsigned, _RECTL near *, _RECTL near * )
+0001:00001a25+ void near * near TbClientProc( long unsigned, long unsigned, void near *, void near * )
+0001:00002033  ToolkitInit_
+0001:00002097  CreateToolbar_
+0001:00002123  CellWindowFromID_
+0001:00002141  CellParentWindowFromID_
+0001:00002156  GenResIDStr_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(stk)
+0001:000021c1* __STK
+0001:000021b1  __CHK
+0001:000021f0* __GRO
+0001:000021e0* __STKOVERFLOW_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmalloc.c)
+0001:00002210+ _use_os2_high_mem_
+0001:00002240* _os2lmalloc_
+0001:00002270* _os2hmalloc_
+0001:000022b0  _nmalloc_
+0001:000022b0  malloc_
+0002:00000074  ___nheapbeg
+0002:00000078  ___MiniHeapRover
+0002:0000007c  ___LargestSizeB4MiniHeapRover
+0002:00000164  __os2_use_obj_any
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memset.c)
+0001:000023f0  memset_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nfree.c)
+0001:00002410  _nfree_
+0001:00002410  free_
+0002:00000168  ___MiniHeapFreeRover
+Module: C:\WATCOM/lib386/os2\clib3r.lib(strlen.c)
+0001:00002520  strlen_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(memcmp.c)
+0001:00002540  memcmp_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dstrt386)
+0001:00002558  __DLLstart_
+0001:00002558* __DLLstartw_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(xmsgo32.c)
+0001:000025c0+ __exit_with_msg_
+0001:00002610  __fatal_runtime_error_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maino32.c)
+0002:00000080  ___FirstThreadData
+0002:00000084  ___GetThreadPtr
+0002:00000088  __AccessFileH
+0002:0000008c  __ReleaseFileH
+0002:00000090  __AccessIOB
+0002:00000094  __ReleaseIOB
+0002:00000098  __AccessNHeap
+0002:0000009c  __AccessFHeap
+0002:000000a0  __ReleaseNHeap
+0002:000000a4  __ReleaseFHeap
+0001:00002636  __threadstack_
+0001:0000263d  __threadid_
+0001:00002644* __OS2MainInit_
+0001:000026b3  __OS2Init_
+0001:000026f1  __OS2Fini_
+0001:000026f9  __shutdown_stack_checking_
+0001:0000270e  __exit_
+0002:000000a8  __AccessTDList
+0002:000000ac  __ReleaseTDList
+0002:000000b0  ___sig_init_rtn
+0002:000000b4  ___sig_fini_rtn
+0002:000000b8  __threadstksize
+0002:000000bc+ ___process_fini
+0002:0000016c  ___Is_DLL
+0002:00000170+ ___saved_CS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(grownear.c)
+0001:00002940  __ExpandDGROUP_
+0002:000000c0  __os2_obj_any_supported
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmemneed.c)
+0001:00002960  __nmemneed_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mem.c)
+0001:00002970  __MemAllocator
+0001:00002a20  __MemFree
+Module: C:\WATCOM/lib386/os2\clib3r.lib(__stos)
+0001:00002b60  __STOSB
+0001:00002b97* __STOSD
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dmaino32.c)
+0001:00002c03  __LibMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(segdefns)
+0001:00000003  ___begtext
+0002:00000000* __nullarea
+0002:00000144  __Start_XI
+0002:00000150  __End_XI
+0002:00000150  __Start_YI
+0002:00000156  __End_YI
+Module: C:\WATCOM/lib386/os2\clib3r.lib(enterdb.c)
+0001:00002e20  __EnterWVIDEO_
+0002:000000c4+ ___WD_Present
+Module: C:\WATCOM/lib386/os2\clib3r.lib(crwdata)
+0002:0000010a  __osmajor
+0002:0000010b  __osminor
+0002:000000d8  __LpDllName
+0002:000000dc  __LpwCmdLine
+0002:000000e0  __LpwPgmName
+0002:000000e4  __LpwDllName
+0002:000000d0  __LpCmdLine
+0002:000000d4  __LpPgmName
+0002:000000c8* __dynend
+0002:000000cc  __curbrk
+0002:000000e8* __STACKLOW
+0002:000000ec* __STACKTOP
+0002:000000f0  __ASTACKSIZ
+0002:000000f4  __ASTACKPTR
+0002:000000f8* __cbyte
+0002:000000fc* __cbyte2
+0002:00000100* __child
+0002:00000106  __Envptr
+0002:00000104  __no87
+0002:0000010c* ___FPE_handler
+Module: C:\WATCOM/lib386/os2\clib3r.lib(cinit.c)
+0001:00002e50  __CommonInit_
+0002:00000584  ___hmodule
+Module: C:\WATCOM/lib386/os2\clib3r.lib(initrtns.c)
+0001:00002e70  __InitRtns
+0001:00002ec0  __FiniRtns
+Module: C:\WATCOM/lib386/os2\clib3r.lib(amblksiz.c)
+0002:00000110  __amblksiz
+Module: C:\WATCOM/lib386/os2\clib3r.lib(heapen.c)
+0001:00002f20* _heapenable_
+0002:00000114  ___heap_enabled
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nheapmin.c)
+0001:00002f50  _nheapshrink_
+0001:00002f50* _nheapmin_
+0001:00002f50* _heapmin_
+0001:00002f50  _heapshrink_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(lmaino32.c)
+0001:00003040  LibMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthread.c)
+0001:000030a0+ __CloseSemaphore_
+0001:00003110+ __AccessIOB_
+0001:00003120+ __ReleaseIOB_
+0001:00003130+ __AccessFileH_
+0001:00003140+ __ReleaseFileH_
+0001:00003150+ __AccessNHeap_
+0001:00003160+ __ReleaseNHeap_
+0001:00003170+ __AccessFHeap_
+0001:00003180+ __ReleaseFHeap_
+0001:00003190+ __AccessTDList_
+0001:000031a0+ __AccessSemaphore_
+0001:00003200+ __ReleaseTDList_
+0001:00003210+ __ReleaseSemaphore_
+0001:00003240+ __MultipleThread_
+0001:00003280  __AllocInitThreadData_
+0001:000032d0  __FreeInitThreadData_
+0001:000032e0  __OS2AddThread_
+0001:00003350  __OS2RemoveThread_
+0001:000033a0  __InitMultipleThread_
+0002:00000118+ ___AccessSema4
+0002:0000011c+ ___ReleaseSema4
+0002:00000120+ ___CloseSema4
+Module: C:\WATCOM/lib386/os2\clib3r.lib(ddgrpo32.c)
+0001:00003600  __disallow_single_dgroup_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(atouni.c)
+0001:00003850  _atouni_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(trdalloc.c)
+0001:00003890  __InitThreadProcessing_
+0001:000038b0  __FiniThreadProcessing_
+0002:00000994  ___ThreadData
+Module: C:\WATCOM/lib386/os2\clib3r.lib(maxthrds.c)
+0002:00000124  ___MaxThreads
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dosseg)
+0000:00001234  __DOSseg__
+Module: C:\WATCOM/lib386/os2\clib3r.lib(dllmno32.c)
+0001:00003910  DllMain
+Module: C:\WATCOM/lib386/os2\clib3r.lib(trdlist.c)
+0001:00003970  __GetThreadData_
+0001:00003a80  __ReallocThreadData_
+0001:00003bf0  __AddThreadData_
+0001:00003c70  __RemoveThreadData_
+0001:00003cd0* __ResizeThreadDataList_
+0001:00003d20  __FreeThreadDataList_
+0001:00003d50* __ActiveThreads_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(mthrdini.c)
+0001:00003d70  __InitThreadData_
+0002:0000012c  ___ThreadDataSize
+Module: C:\WATCOM/lib386/os2\clib3r.lib(calloc.c)
+0001:00003d90  calloc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(register.c)
+0001:00003dc0  __initthread_
+0001:00003dd0* _beginthread_
+0001:00003de0  _endthread_
+0001:00003df0* __RegisterThreadData_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thrdmax.c)
+0001:00003e40  __GETMAXTHREADS
+Module: C:\WATCOM/lib386/os2\clib3r.lib(libmno32.c)
+0001:00003e50  __dll_initialize_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(libterm.c)
+0001:00003e60  __dll_terminate_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nrealloc.c)
+0001:00003e70* _nrealloc_
+0001:00003e70  realloc_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(thredo32.c)
+0001:00003fd0  __CBeginThread_
+0001:00004070  __CEndThread_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nmsize.c)
+0001:00004090  _nmsize_
+0001:00004090* _msize_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(nexpand.c)
+0001:000040a0  _nexpand_
+0001:000040a0* _expand_
+0001:000040e0+ __HeapManager_expand_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(chk8087.c)
+0001:000042b0  _fpreset_
+0001:000042d0* __init_8087_
+0001:000042e0  __chk8087_
+Module: C:\WATCOM/lib386/os2\clib3r.lib(_8087)
+0002:0000013c  __8087
+0002:0000013d  __real87
+Module: C:\WATCOM/lib386/os2\clib3r.lib(8087cw.c)
+0002:00000140  __8087cw
+Module: C:\WATCOM/lib386/os2\clib3r.lib(init8087)
+0001:00004330  __x87id
+
+
+                        +----------------------+
+                        |   Imported Symbols   |
+                        +----------------------+
+
+Symbol                              Module
+======                              ======
+
+WinQueryWindowULong                 PMWIN
+WinQueryWindowUShort                PMWIN
+WinSendMsg                          PMWIN
+WinSetWindowPos                     PMWIN
+WinQueryWindow                      PMWIN
+WinBeginPaint                       PMWIN
+WinQueryWindowRect                  PMWIN
+GpiSetColor                         PMGPI
+GpiMove                             PMGPI
+GpiLine                             PMGPI
+WinEndPaint                         PMWIN
+WinQuerySysPointer                  PMWIN
+WinSetPointer                       PMWIN
+WinMapWindowPoints                  PMWIN
+WinDefWindowProc                    PMWIN
+WinCreateWindow                     PMWIN
+WinSubclassWindow                   PMWIN
+WinSetWindowULong                   PMWIN
+WinCreateStdWindow                  PMWIN
+WinSetOwner                         PMWIN
+WinQueryWindowPos                   PMWIN
+WinDestroyWindow                    PMWIN
+WinStopTimer                        PMWIN
+WinQueryActiveWindow                PMWIN
+WinSetPresParam                     PMWIN
+WinLoadString                       PMWIN
+WinSetWindowText                    PMWIN
+WinGetPS                            PMWIN
+GpiQueryTextBox                     PMGPI
+WinReleasePS                        PMWIN
+WinQuerySysValue                    PMWIN
+WinStartTimer                       PMWIN
+WinWindowFromID                     PMWIN
+WinFillRect                         PMWIN
+WinTrackRect                        PMWIN
+WinShowWindow                       PMWIN
+WinQueryPointerPos                  PMWIN
+WinSetWindowBits                    PMWIN
+WinSetParent                        PMWIN
+WinSetFocus                         PMWIN
+WinRegisterClass                    PMWIN
+DosWrite                            DOSCALLS
+DosQuerySysInfo                     DOSCALLS
+DosExit                             DOSCALLS
+DosAllocMem                         DOSCALLS
+DosGetInfoBlocks                    DOSCALLS
+DosQueryModuleName                  DOSCALLS
+DosFreeMem                          DOSCALLS
+DosCloseMutexSem                    DOSCALLS
+DosReleaseMutexSem                  DOSCALLS
+DosCreateMutexSem                   DOSCALLS
+DosRequestMutexSem                  DOSCALLS
+DosLoadModule                       DOSCALLS
+DosQueryProcAddr                    DOSCALLS
+DosOpen                             DOSCALLS
+DosClose                            DOSCALLS
+DosPostEventSem                     DOSCALLS
+DosCreateEventSem                   DOSCALLS
+DosCreateThread                     DOSCALLS
+DosCloseEventSem                    DOSCALLS
+DosWaitEventSem                     DOSCALLS
+DosDevConfig                        DOSCALLS
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+C:\WATCOM/lib386/os2\clib3r.lib
+C:\WATCOM/lib386/os2\os2386.lib
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  0000 (0.)
+Memory size:  4d03 (19715.)
+Link time: 00:00.61
