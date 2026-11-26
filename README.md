@@ -11,6 +11,10 @@ This package rebuilds the original IBM VisualAge C++ sources with
 **Open Watcom 2.x** as `cell.dll`, with an import library for linking your
 own applications.  The original API names and BSD-style licence are kept.
 
+![Cell ScreenShot](/doc/Cell_001.png)
+![Cell ScreenShot](/doc/Cell_002.png)
+![Cell ScreenShot](/doc/Cell_003.png)
+
 ## Requirements
 
 * OS/2 Warp 4.52 / ArcaOS (32-bit PM)
